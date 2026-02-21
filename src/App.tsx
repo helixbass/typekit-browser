@@ -1,8 +1,10 @@
 import { FC } from 'react'
 import { flowMax, SimplePropsAdder, addStateHandlers } from 'ad-hok'
-import {branchIfNullish} from 'ad-hok-utils'
+import {branchIfNullish, addEffectOnMount} from 'ad-hok-utils'
 
 const typedAs = <TValue,>(value: TValue) => value
+
+const CLIENT_ID = 'TypekitPlatformDemoApp'
 
 const addAccessToken: SimplePropsAdder<{accessToken: string}> = flowMax(
   addStateHandlers(
@@ -15,6 +17,15 @@ const addAccessToken: SimplePropsAdder<{accessToken: string}> = flowMax(
       }),
     },
   ),
+  addEffectOnMount(() => () => {
+    (window as any).AdobeCreativeSDK.init({
+      clientID: CLIENT_ID,
+      scope: 'openid,tk_platform,tk_platform_mp',
+      onError: (error: unknown) => {
+        console.log("AdobeCreativeSDK init() error: ", error)
+      }
+    })
+  }),
   branchIfNullish('accessToken', {returns: () => <div>no access token yet</div>}),
 )
 
