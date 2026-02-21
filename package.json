@@ -10,6 +10,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "ad-hok": "^0.1.1",
+    "ad-hok-utils": "^0.1.0-beta.2",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },
